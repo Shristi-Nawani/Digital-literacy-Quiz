@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Digital Skills Quiz: Weeks 1 to 4</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#162033;--mut:#5b667a;--ac:#2f5bea;--ok:#13a463;--bad:#d9453d;--line:#dbe2ee;--soft:#e9efff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1322;--card:#161e33;--ink:#e8edf8;--mut:#9aa7c0;--ac:#7c9bff;--line:#2a3550;--soft:#1f2b4d}}
+:root[data-theme=dark]{--bg:#0d1322;--card:#161e33;--ink:#e8edf8;--mut:#9aa7c0;--ac:#7c9bff;--line:#2a3550;--soft:#1f2b4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}h1{font-size:1.6rem;margin:0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+button,select{font:inherit;cursor:pointer}.pri{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px}.sec{background:var(--soft);color:var(--ink);border:0;border-radius:10px;padding:10px 18px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px}
+.opt:hover:not(:disabled){border-color:var(--ac)}.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.q{font-size:1.1rem;font-weight:600;margin:6px 0 10px}.tag{font-size:.85rem;color:var(--ac)}.big{font-size:2.4rem;font-weight:700}
+.miss{border-top:1px solid var(--line);padding:8px 0;font-size:.95rem}.pb{display:flex;justify-content:space-between;font-size:.92rem}
+</style></head><body><main>
+<h1>Digital Skills Quiz</h1><p class="mut">Digital collaboration, cloud, MS Word and AI. Covers Weeks 1 to 4 of your course.</p>
+<div id="app"></div></main>
+<script>
+const P=s=>{const a=s.split(' ~ ');return{q:a[0],o:a.slice(1,-1),a:+a.at(-1)}};
+const D={
+w1:{n:'Week 1: Digital World, Gmail, WhatsApp',l:[
+'What is the Internet? ~ A global network connecting computers and devices ~ A single website ~ A type of computer ~ A search engine only ~ 0',
+'Which is a common use of the internet for jobs? ~ Searching and applying for jobs online ~ Printing photographs ~ Repairing computers ~ Playing offline games ~ 0',
+'Which address opens Google Search? ~ www.gmail.com ~ www.google.com ~ www.drive.com ~ www.whatsapp.com ~ 1',
+'Which search is best for finding local work? ~ "jobs near me" ~ "jobs" ~ "computer" ~ "near" ~ 0',
+'What is Gmail used for? ~ Editing photos ~ Sending and receiving emails ~ Making spreadsheets ~ Typing practice ~ 1',
+'Which part of an email tells the reader its topic? ~ Attachment ~ Signature ~ Subject line ~ Inbox ~ 2',
+'How do you send a document with an email? ~ Paste it in the subject ~ Attach the file ~ Print it ~ Reply to all ~ 1',
+'What does a saved Draft in Gmail mean? ~ The email was sent ~ The email was deleted ~ The message is saved but not yet sent ~ The email is spam ~ 2',
+'Which is a professional way to begin a formal WhatsApp message? ~ "Hey!" ~ "Good morning Sir, I am writing to ask..." ~ "Yo, listen" ~ A sticker ~ 1',
+'Before sharing information on WhatsApp you should? ~ Forward it quickly ~ Check it is correct and appropriate ~ Add emojis ~ Send it to everyone ~ 1']},
+w2:{n:'Week 2: Typing, Cloud, Resume',l:[
+'How long should you practise typing each day? ~ About 10 minutes ~ 10 seconds ~ 5 hours ~ Not needed ~ 0',
+'Why is typing speed an important job skill? ~ It saves time on workplace tasks ~ It makes the screen brighter ~ It speeds up the internet ~ It is not important ~ 0',
+'What does email stand for? ~ Easy mail ~ Electronic mail ~ Extra mail ~ Energy mail ~ 1',
+'What is "the cloud"? ~ Weather data ~ Storing files online on remote servers ~ A type of keyboard ~ A printer ~ 1',
+'What does AI stand for? ~ Automatic Internet ~ Artificial Intelligence ~ Advanced Input ~ Audio Interface ~ 1',
+'What is an advantage of uploading a file to Google Drive? ~ You can open it from any device ~ It becomes smaller ~ It prints itself ~ It cannot be shared ~ 0',
+'Which two sections must a basic resume include? ~ Favourite films and games ~ Skills and education ~ Password and PIN ~ Bank balance ~ 1',
+'A good resume should be? ~ Clear, short and accurate ~ Very long ~ Full of jokes ~ Handwritten only ~ 0',
+'What should never appear on a resume? ~ Your name ~ False information ~ Your skills ~ Your contact details ~ 1',
+'How do you share a Drive file with someone? ~ Click Share and add their email ~ Delete it ~ Rename it ~ Restart the computer ~ 0']},
+w3:{n:'Week 3: MS Word',l:[
+'What does the Ribbon in Word contain? ~ Only the document text ~ Tabs and groups of commands ~ Only images ~ The file list ~ 1',
+'Which shortcut saves a file? ~ Ctrl + S ~ Ctrl + P ~ Ctrl + Z ~ Ctrl + A ~ 0',
+'Which feature is best for steps that follow an order? ~ Bullets ~ Numbering ~ Shapes ~ Header ~ 1',
+'Which tab do you use to insert a table? ~ Home ~ Review ~ Insert ~ View ~ 2',
+'What is SmartArt used for? ~ Spell checking ~ Showing information as diagrams ~ Printing ~ Saving files ~ 1',
+'What are headers and footers? ~ Text at the top and bottom of pages ~ Types of fonts ~ File names ~ Table borders ~ 0',
+'Which tab sets margins and page orientation? ~ Layout ~ Review ~ Mailings ~ References ~ 0',
+'Which of these is a formal office document? ~ A meme ~ An application letter ~ A text-message chat ~ A game score ~ 1',
+'How can you convert a Word file into a PDF? ~ File > Save As or Export > PDF ~ Rename it .pdf only ~ Press Ctrl + Q ~ Delete the file ~ 0',
+'What is the main use of a page number in a long report? ~ It changes the font ~ It helps readers find pages ~ It adds colour ~ It shrinks the file ~ 1']},
+w4:{n:'Week 4: AI and Emerging Tech',l:[
+'What can Generative AI do? ~ Create new text and images ~ Only store files ~ Only play music ~ Repair hardware ~ 0',
+'Which of these are AI chat tools? ~ ChatGPT and Google Gemini ~ Notepad and Paint ~ Excel and Word ~ Chrome and Edge ~ 0',
+'What is Microsoft Copilot? ~ A search engine only ~ An AI assistant ~ A printer driver ~ A keyboard ~ 1',
+'What is a prompt? ~ An error message ~ An instruction you give to an AI tool ~ A file type ~ A password ~ 1',
+'What makes a prompt effective? ~ Being vague ~ A clear task, context and format ~ Using only one word ~ Typing in capitals ~ 1',
+'What does ML stand for? ~ Machine Learning ~ Multi Language ~ Main Link ~ Mobile Logic ~ 0',
+'What does IoT stand for? ~ Input of Text ~ Internet of Things ~ Index of Tools ~ Internal Office Task ~ 1',
+'Which is an example of an IoT device? ~ A paper notebook ~ A smart watch or smart bulb ~ A wooden chair ~ A pen ~ 1',
+'Should you trust AI output without checking it? ~ Yes, always ~ No, always verify it ~ Only on weekends ~ Only for emails ~ 1',
+'What does machine learning mean? ~ Computers learn patterns from data ~ Machines are repaired by students ~ Typing on machines ~ Learning to use a mouse ~ 0']}};
+const app=document.getElementById('app'),$=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let cat='all',S;
+function home(){app.innerHTML='';const c=$('div','card'),r=$('div','row'),s=$('select');
+[['all','All 40 questions']].concat(Object.keys(D).map(k=>[k,D[k].n+' (10)'])).forEach(([v,t])=>{const o=$('option','',t);o.value=v;if(v==cat)o.selected=true;s.append(o)});s.onchange=()=>cat=s.value;
+const lb=$('label','mut'),ck=$('input');ck.type='checkbox';ck.checked=true;lb.append(ck,' Shuffle');
+const go=$('button','pri','Start quiz');go.onclick=()=>start(ck.checked);
+c.append($('p','','Choose a week or take the full quiz.'));r.append(s,lb,go);c.append(r);app.append(c)}
+function start(sh){const keys=cat=='all'?Object.keys(D):[cat];let L=[];
+keys.forEach(k=>D[k].l.forEach(s=>{const p=P(s);p.c=D[k].n;L.push(p)}));
+if(sh){L.sort(()=>Math.random()-.5);L.forEach(p=>{const t=p.o[p.a];p.o.sort(()=>Math.random()-.5);p.a=p.o.indexOf(t)})}
+S={L,i:0,s:0,miss:[],by:{}};ask()}
+function ask(){const p=S.L[S.i],n=S.L.length;app.innerHTML='';const c=$('div','card'),bar=$('div','bar'),f=$('i');f.style.width=S.i/n*100+'%';bar.append(f);
+c.append($('div','tag',`Question ${S.i+1} of ${n} · ${p.c}`),bar,$('div','q',p.q));
+const nx=$('button','pri',S.i==n-1?'See results':'Next question');nx.style.display='none';nx.onclick=()=>{S.i++;S.i<n?ask():end()};
+const bs=p.o.map((t,i)=>{const b=$('button','opt',t);b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[p.a].classList.add('ok');const g=S.by[p.c]=S.by[p.c]||[0,0];g[1]++;if(i==p.a){S.s++;g[0]++}else{b.classList.add('bad');S.miss.push(p)}nx.style.display='inline-block'};c.append(b);return b});
+c.append(nx);app.append(c)}
+function end(){app.innerHTML='';const n=S.L.length,pc=Math.round(S.s/n*100),c=$('div','card');
+c.append($('div','big',`${S.s} / ${n}`),$('p','',pc>=80?'Excellent work. You know these topics well.':pc>=60?'Good effort. Review the missed questions below and try again.':'Keep practising. Revisit the weekly topics and retry.'));
+Object.entries(S.by).forEach(([k,v])=>{const d=$('div','pb');d.append($('span','',k),$('b','',`${v[0]} / ${v[1]}`));c.append(d);const b=$('div','bar'),f=$('i');f.style.width=v[0]/v[1]*100+'%';b.append(f);c.append(b)});
+if(S.miss.length){c.append($('h3','','Review your mistakes'));S.miss.forEach(p=>{const d=$('div','miss');d.append($('div','',p.q),$('b','',`Correct answer: ${p.o[p.a]}`));c.append(d)})}
+const r=$('div','row'),a=$('button','pri','Try again'),h=$('button','sec','Back to menu');a.onclick=()=>start(true);h.onclick=home;r.append(a,h);c.append(r);app.append(c)}
+home();
+</script></body></html>
